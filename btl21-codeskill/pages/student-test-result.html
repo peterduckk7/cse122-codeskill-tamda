@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kết quả chạy test (Cách 2) · CodeSkill</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <span class="badge badge-green">Cách truyền đạt 2 · Chi tiết từng test-case Đạt / Không đạt</span>
+          <h1 class="page-title">Kết quả kiểm thử bài nộp</h1>
+          <p id="result-meta" class="page-subtitle">Đang tải thông tin bài nộp...</p>
+        </div>
+        <div class="flex-gap">
+          <a href="student-code-editor.html" class="btn btn-secondary">Quay lại sửa code</a>
+          <a href="student-code-explain.html" class="btn btn-primary">Xem giải thích đáp án</a>
+        </div>
+      </div>
+
+      <section id="result-summary-card" class="card mb-16"></section>
+
+      <section class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ca kiểm thử</th>
+              <th>Đầu vào (Input)</th>
+              <th>Mong đợi</th>
+              <th>Thực tế</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="result-cases-tbody"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const db = await window.CodeSkillAPI.initDb();
+      const params = new URLSearchParams(window.location.search);
+      const subId = params.get("submissionId") || localStorage.getItem("btl21:lastSubmissionId") || (db.submissions[0] && db.submissions[0].id);
+      const sub = db.submissions.find((s) => s.id === subId) || db.submissions[0];
+      const metaEl = document.getElementById("result-meta");
+      const summaryEl = document.getElementById("result-summary-card");
+      const tbody = document.getElementById("result-cases-tbody");
+
+      if (!sub) {
+        summaryEl.innerHTML = `<div class="state-box">Chưa có bài nộp nào để hiển thị.</div>`;
+        return;
+      }
+
+      const prob = db.problems.find((p) => p.id === sub.problemId);
+      const results = db.submissionResults.filter((r) => r.submissionId === sub.id);
+      metaEl.textContent = `Bài tập: ${prob ? prob.title : sub.problemId} · Điểm tự động: ${sub.score}/100`;
+
+      summaryEl.innerHTML = `
+        <div class="flex-between">
+          <div>
+            <strong>Trạng thái bài nộp:</strong>
+            <span class="badge ${sub.status === "approved" ? "badge-green" : sub.status === "rejected" ? "badge-red" : "badge-amber"}">
+              ${sub.status === "approved" ? "Đã duyệt" : sub.status === "rejected" ? "Bị từ chối" : "Đang chờ giảng viên duyệt"}
+            </span>
+          </div>
+          <span class="mono" style="font-size:18px;font-weight:700;color:var(--primary);">${sub.score}/100 điểm</span>
+        </div>
+        ${sub.teacherNote ? `<p class="page-subtitle mt-16"><strong>Nhận xét giảng viên:</strong> ${window.CodeSkillUI.escapeHtml(sub.teacherNote)}</p>` : ""}
+      `;
+
+      tbody.innerHTML =
+        results.length === 0
+          ? `<tr><td colspan="5">Chưa có dữ liệu từng test-case cho bài nộp này.</td></tr>`
+          : results
+              .map((r, i) => {
+                const tc = db.testCases.find((t) => t.id === r.testCaseId);
+                return `
+                  <tr>
+                    <td class="mono">Case #${i + 1}</td>
+                    <td class="mono">${window.CodeSkillUI.escapeHtml(tc ? tc.input : "-")}</td>
+                    <td class="mono">${window.CodeSkillUI.escapeHtml(tc ? tc.expectedOutput : "-")}</td>
+                    <td class="mono">${window.CodeSkillUI.escapeHtml(r.actualOutput)}</td>
+                    <td><span class="badge ${r.passed ? "badge-green" : "badge-red"}">${r.passed ? "Đạt" : "Không đạt"}</span></td>
+                  </tr>
+                `;
+              })
+              .join("");
+    });
+  </script>
+</body>
+</html>

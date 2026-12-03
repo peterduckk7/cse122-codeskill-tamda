@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Góp ý chủ đề (Khách) · CodeSkill</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <span class="badge badge-cyan">Vai trò Khách · C/R</span>
+          <h1 class="page-title">Đề xuất chủ đề lập trình mới</h1>
+          <p class="page-subtitle">Gửi mong muốn về chủ đề bạn muốn học thêm để giảng viên và quản trị viên bổ sung.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <h2 style="margin-top:0;font-size:18px;">Biểu mẫu góp ý</h2>
+          <form id="feedback-form" novalidate>
+            <div class="form-group">
+              <label for="fb-sender" class="form-label">Tên của bạn</label>
+              <input id="fb-sender" type="text" class="input" placeholder="Ví dụ: Sinh viên năm 1">
+            </div>
+            <div class="form-group">
+              <label for="fb-topic" class="form-label">Chủ đề muốn đề xuất</label>
+              <input id="fb-topic" type="text" class="input" placeholder="Ví dụ: Con trỏ, Đệ quy, Sắp xếp nhanh" required>
+            </div>
+            <div class="form-group">
+              <label for="fb-note" class="form-label">Ghi chú chi tiết</label>
+              <textarea id="fb-note" class="textarea" placeholder="Mô tả phần bạn đang gặp khó khăn..." required></textarea>
+            </div>
+            <p id="fb-error" class="form-error hidden"></p>
+            <button type="submit" class="btn btn-primary">Gửi đề xuất</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2 style="margin-top:0;font-size:18px;">Đề xuất đã gửi gần đây</h2>
+          <div id="fb-list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const db = await window.CodeSkillAPI.initDb();
+      const listEl = document.getElementById("fb-list");
+      const form = document.getElementById("feedback-form");
+      const errEl = document.getElementById("fb-error");
+
+      function renderFeedbacks() {
+        const items = db.topicFeedbacks || [];
+        if (items.length === 0) {
+          listEl.innerHTML = `<div class="state-box">Chưa có góp ý nào.</div>`;
+          return;
+        }
+        listEl.innerHTML = items
+          .map(
+            (item) => `
+            <div class="card card-elevated mb-16" style="padding:12px;">
+              <strong>${window.CodeSkillUI.escapeHtml(item.topicName)}</strong>
+              <p class="page-subtitle mt-16">${window.CodeSkillUI.escapeHtml(item.note)}</p>
+              <small style="color:var(--text-secondary);">Gửi bởi: ${window.CodeSkillUI.escapeHtml(item.sender)}</small>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const sender = document.getElementById("fb-sender").value.trim() || "Khách ghé thăm";
+        const topicName = document.getElementById("fb-topic").value.trim();
+        const note = document.getElementById("fb-note").value.trim();
+        if (topicName.length < 3 || note.length < 5) {
+          errEl.textContent = "Vui lòng nhập tên chủ đề (>=3 ký tự) và nội dung (>=5 ký tự).";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        errEl.classList.add("hidden");
+        db.topicFeedbacks = db.topicFeedbacks || [];
+        db.topicFeedbacks.unshift({
+          id: window.CodeSkillAPI.makeId("fb"),
+          sender,
+          topicName,
+          note,
+          createdAt: window.CodeSkillAPI.nowIso()
+        });
+        window.CodeSkillAPI.saveDb(db);
+        form.reset();
+        renderFeedbacks();
+        window.CodeSkillUI.showToast("Cảm ơn bạn đã gửi góp ý chủ đề!", "green");
+      });
+
+      renderFeedbacks();
+    });
+  </script>
+</body>
+</html>

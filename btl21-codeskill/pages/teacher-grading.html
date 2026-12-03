@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chấm bài nộp (Giảng viên) · CodeSkill</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <span class="badge badge-violet">Vai trò Giảng viên · C/R/U</span>
+          <h1 class="page-title">Chấm &amp; Duyệt bài nộp sinh viên</h1>
+          <p class="page-subtitle">Xem kết quả chấm tự động, duyệt bài đạt hoặc từ chối bài chưa xử lý đúng ca biên.</p>
+        </div>
+      </div>
+
+      <section class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sinh viên</th>
+              <th>Bài tập</th>
+              <th>Điểm tự động</th>
+              <th>Trạng thái</th>
+              <th>Quyết định</th>
+            </tr>
+          </thead>
+          <tbody id="teacher-grading-tbody"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher.js"></script>
+</body>
+</html>

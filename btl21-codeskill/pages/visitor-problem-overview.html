@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng quan thư viện bài tập (Khách) · CodeSkill</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <span class="badge badge-cyan">Vai trò Khách · R</span>
+          <h1 class="page-title">Thư viện bài tập Lập trình cơ bản</h1>
+          <p class="page-subtitle">Khám phá các chủ đề cốt lõi từ biến, điều kiện, vòng lặp đến mảng trước khi bắt đầu làm bài.</p>
+        </div>
+        <a href="visitor-problem-statements.html" class="btn btn-primary">Xem đề bài mẫu</a>
+      </div>
+
+      <section id="visitor-topics-grid" class="grid-3">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const db = await window.CodeSkillAPI.initDb();
+      const grid = document.getElementById("visitor-topics-grid");
+      const activeTopics = db.topics.filter((t) => t.status !== "archived");
+      if (activeTopics.length === 0) {
+        grid.innerHTML = `<div class="state-box">Chưa có chủ đề nào được mở.</div>`;
+        return;
+      }
+      grid.innerHTML = activeTopics
+        .map((t) => {
+          const count = db.problems.filter((p) => p.topicId === t.id && p.status !== "archived").length;
+          return `
+            <article class="card">
+              <span class="badge badge-violet">${count} bài tập</span>
+              <h2 style="margin:10px 0 6px;font-size:18px;">${window.CodeSkillUI.escapeHtml(t.name)}</h2>
+              <p class="page-subtitle">Slug: <code class="mono">${window.CodeSkillUI.escapeHtml(t.slug)}</code></p>
+              <div class="mt-16">
+                <a href="visitor-problem-statements.html" class="btn btn-secondary btn-sm">Xem đề mẫu</a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    });
+  </script>
+</body>
+</html>

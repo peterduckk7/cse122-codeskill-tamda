@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng quan Quản trị viên · CodeSkill</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <span class="badge badge-amber">Vai trò Quản trị viên · R</span>
+          <h1 class="page-title">Bảng điều khiển Quản trị hệ thống</h1>
+          <p class="page-subtitle">Giám sát tài khoản, ngôn ngữ lập trình hỗ trợ và dữ liệu mẫu của hệ thống CodeSkill.</p>
+        </div>
+        <button type="button" id="btn-reset-db" class="btn btn-secondary btn-sm">Khôi phục db.json gốc</button>
+      </div>
+
+      <section id="admin-kpi-grid" class="grid-4 mb-16"></section>
+
+      <section class="grid-2">
+        <article class="card">
+          <h2 style="margin-top:0;font-size:18px;">Quản lý người dùng</h2>
+          <p class="page-subtitle">Tạo tài khoản mới, phân vai trò và kích hoạt/vô hiệu hóa tài khoản.</p>
+          <div class="mt-16">
+            <a href="admin-user-management.html" class="btn btn-primary btn-sm">Mở danh sách tài khoản</a>
+          </div>
+        </article>
+        <article class="card">
+          <h2 style="margin-top:0;font-size:18px;">Cấu hình bài tập &amp; ngôn ngữ</h2>
+          <p class="page-subtitle">Quản lý ngôn ngữ lập trình và danh mục chủ đề học phần CSE122.</p>
+          <div class="mt-16">
+            <a href="admin-problem-config.html" class="btn btn-secondary btn-sm">Mở cấu hình hệ thống</a>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      async function renderStats() {
+        const db = await window.CodeSkillAPI.initDb();
+        document.getElementById("admin-kpi-grid").innerHTML = `
+          <div class="card"><div class="page-subtitle">Tổng tài khoản</div><strong class="mono" style="font-size:26px;">${db.users.length}</strong></div>
+          <div class="card"><div class="page-subtitle">Ngôn ngữ mở</div><strong class="mono" style="font-size:26px;color:var(--primary);">${db.languages.filter((l) => l.status !== "archived").length}</strong></div>
+          <div class="card"><div class="page-subtitle">Chủ đề mở</div><strong class="mono" style="font-size:26px;color:var(--secondary);">${db.topics.filter((t) => t.status !== "archived").length}</strong></div>
+          <div class="card"><div class="page-subtitle">Góp ý chủ đề</div><strong class="mono" style="font-size:26px;color:var(--success);">${(db.topicFeedbacks || []).length}</strong></div>
+        `;
+      }
+
+      document.getElementById("btn-reset-db").addEventListener("click", async () => {
+        await window.CodeSkillAPI.resetDb();
+        await renderStats();
+        window.CodeSkillUI.showToast("Đã khôi phục dữ liệu mẫu db.json!", "green");
+      });
+
+      renderStats();
+    });
+  </script>
+</body>
+</html>

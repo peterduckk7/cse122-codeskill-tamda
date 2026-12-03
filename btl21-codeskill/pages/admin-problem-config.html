@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cấu hình hệ thống (Admin) · CodeSkill</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <span class="badge badge-amber">Vai trò Quản trị viên · C/R/U</span>
+          <h1 class="page-title">Cấu hình Ngôn ngữ &amp; Chủ đề lập trình</h1>
+          <p class="page-subtitle">Quản lý các ngôn ngữ lập trình và danh mục chủ đề hiển thị cho toàn hệ thống.</p>
+        </div>
+      </div>
+
+      <section class="card mb-16">
+        <h2 style="margin-top:0;font-size:18px;">Thêm chủ đề mới</h2>
+        <form id="admin-topic-form" class="flex-gap" novalidate>
+          <input id="ad-topic-name" type="text" class="input" placeholder="Tên chủ đề (VD: Chuỗi & Xử lý văn bản)" style="max-width:360px;" required>
+          <button type="submit" class="btn btn-primary">Thêm chủ đề</button>
+        </form>
+      </section>
+
+      <div class="grid-2">
+        <section class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ngôn ngữ</th>
+                <th>Phiên bản</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="admin-lang-tbody"></tbody>
+          </table>
+        </section>
+
+        <section class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Chủ đề</th>
+                <th>Slug</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="admin-topic-tbody"></tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/admin.js"></script>
+</body>
+</html>

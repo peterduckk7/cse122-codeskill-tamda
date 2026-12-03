@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trình soạn thảo &amp; Nộp bài (Cách 1) · CodeSkill</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <span class="badge badge-cyan">Cách truyền đạt 1 · Editor tô màu cú pháp &amp; đếm dòng</span>
+          <h1 class="page-title">Trình soạn thảo &amp; Nộp bài lập trình</h1>
+          <p id="editor-problem-statement" class="page-subtitle"></p>
+        </div>
+        <div class="flex-gap">
+          <select id="editor-problem-select" class="select" aria-label="Chọn bài tập" style="min-width:240px;"></select>
+        </div>
+      </div>
+
+      <section class="editor-shell">
+        <div class="code-editor-box">
+          <div class="code-toolbar">
+            <span class="mono" style="font-size:12px;color:#cbd5e1;">solution.js</span>
+            <span id="editor-char-count" class="mono" style="font-size:12px;color:#94a3b8;">0 dòng</span>
+            <div class="flex-gap">
+              <button type="button" id="btn-reset-code" class="btn btn-secondary btn-sm">Đặt lại</button>
+              <button type="button" id="btn-run-tests" class="btn btn-secondary btn-sm">Chạy kiểm thử</button>
+              <button type="button" id="btn-submit-code" class="btn btn-primary btn-sm">Nộp bài</button>
+            </div>
+          </div>
+          <div class="code-stage">
+            <div id="editor-line-numbers" class="line-numbers">1</div>
+            <textarea id="code-editor-textarea" class="code-input" spellcheck="false" aria-label="Vùng viết mã nguồn"></textarea>
+          </div>
+          <pre class="syntax-preview"><code id="syntax-preview-code"></code></pre>
+        </div>
+
+        <aside class="card">
+          <h2 style="margin-top:0;font-size:18px;">Kiểm tra nhanh từng ca test</h2>
+          <div id="editor-inline-results"></div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/editor.js"></script>
+</body>
+</html>

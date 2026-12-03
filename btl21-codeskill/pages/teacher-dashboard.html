@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng điều khiển Giảng viên · CodeSkill</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <span class="badge badge-violet">Vai trò Giảng viên · R</span>
+          <h1 class="page-title">Tổng quan lớp học &amp; Bài nộp</h1>
+          <p class="page-subtitle">Theo dõi nhanh số bài tập đang mở, bộ test-case và bài nộp đang chờ duyệt.</p>
+        </div>
+        <a href="teacher-grading.html" class="btn btn-primary">Chấm bài đang chờ</a>
+      </div>
+
+      <section id="teacher-kpi-grid" class="grid-4 mb-16"></section>
+
+      <section class="grid-2">
+        <article class="card">
+          <h2 style="margin-top:0;font-size:18px;">Lối tắt thao tác</h2>
+          <div class="flex-gap mt-16">
+            <a href="teacher-problem-manage.html" class="btn btn-secondary">Quản lý bài tập</a>
+            <a href="teacher-test-case-build.html" class="btn btn-secondary">Cấu hình Test</a>
+            <a href="teacher-analysis.html" class="btn btn-secondary">Phân tích năng lực</a>
+          </div>
+        </article>
+        <article class="card">
+          <h2 style="margin-top:0;font-size:18px;">Ghi chú giảng dạy học kỳ</h2>
+          <p class="page-subtitle">Mỗi bài tập nên có ít nhất 2 test công khai và 1 test ẩn để kiểm tra trường hợp biên (số âm, rỗng, bằng 0).</p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const db = await window.CodeSkillAPI.initDb();
+      const pendingCount = db.submissions.filter((s) => s.status === "pending").length;
+      document.getElementById("teacher-kpi-grid").innerHTML = `
+        <div class="card"><div class="page-subtitle">Tổng bài tập</div><strong class="mono" style="font-size:26px;">${db.problems.length}</strong></div>
+        <div class="card"><div class="page-subtitle">Test-case</div><strong class="mono" style="font-size:26px;color:var(--primary);">${db.testCases.length}</strong></div>
+        <div class="card"><div class="page-subtitle">Bài nộp chờ duyệt</div><strong class="mono" style="font-size:26px;color:var(--warning);">${pendingCount}</strong></div>
+        <div class="card"><div class="page-subtitle">Sinh viên</div><strong class="mono" style="font-size:26px;color:var(--success);">${db.users.filter((u) => u.role === "student").length}</strong></div>
+      `;
+    });
+  </script>
+</body>
+</html>

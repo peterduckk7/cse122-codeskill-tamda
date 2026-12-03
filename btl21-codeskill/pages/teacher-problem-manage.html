@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý bài tập (Giảng viên) · CodeSkill</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <span class="badge badge-violet">Vai trò Giảng viên · C/R/U/D(Lưu trữ)</span>
+          <h1 class="page-title">Quản lý ngân hàng bài tập</h1>
+          <p class="page-subtitle">Tạo bài tập mới hoặc chuyển trạng thái Lưu trữ / Mở lại cho sinh viên thực hành.</p>
+        </div>
+      </div>
+
+      <section class="card mb-16">
+        <h2 style="margin-top:0;font-size:18px;">Thêm bài tập mới</h2>
+        <form id="teacher-problem-form" class="grid-2" novalidate>
+          <div class="form-group">
+            <label for="prob-title-input" class="form-label">Tiêu đề bài tập</label>
+            <input id="prob-title-input" type="text" class="input" placeholder="Ví dụ: Đảo ngược chuỗi ký tự" required>
+          </div>
+          <div class="form-group">
+            <label for="prob-topic-input" class="form-label">Chủ đề</label>
+            <select id="prob-topic-input" class="select"></select>
+          </div>
+          <div class="form-group">
+            <label for="prob-diff-input" class="form-label">Độ khó</label>
+            <select id="prob-diff-input" class="select">
+              <option value="Dễ">Dễ</option>
+              <option value="Trung bình">Trung bình</option>
+              <option value="Khó">Khó</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prob-stmt-input" class="form-label">Đề bài chi tiết</label>
+            <input id="prob-stmt-input" type="text" class="input" placeholder="Mô tả đầu vào, đầu ra hàm solve(...)" required>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary">Lưu bài tập mới</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tên bài tập</th>
+              <th>Chủ đề</th>
+              <th>Độ khó</th>
+              <th>Trạng thái</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="teacher-problem-tbody"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher.js"></script>
+</body>
+</html>

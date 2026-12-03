@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập · CodeSkill</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page-main">
+    <div class="container" style="max-width:520px;">
+      <section class="card">
+        <span class="badge badge-cyan">Xác thực mẫu · Mock Auth</span>
+        <h1 class="page-title" style="font-size:26px;">Đăng nhập CodeSkill</h1>
+        <p class="page-subtitle mb-16">Chọn tài khoản hoặc nhập email để vào đúng không gian làm việc của vai trò.</p>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-email" class="form-label">Email sinh viên / giảng viên</label>
+            <input id="login-email" type="email" class="input" value="2551261005@e.tlu.edu.vn" required>
+          </div>
+          <div class="form-group">
+            <label for="login-role" class="form-label">Vai trò truy cập</label>
+            <select id="login-role" class="select">
+              <option value="student">Sinh viên (Đinh Văn Đức)</option>
+              <option value="teacher">Giảng viên (TS. Nguyễn Quang Minh)</option>
+              <option value="admin">Quản trị viên (Admin)</option>
+              <option value="visitor">Khách (Visitor)</option>
+            </select>
+          </div>
+          <p id="login-error" class="form-error hidden"></p>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Đăng nhập ngay</button>
+        </form>
+
+        <p class="page-subtitle mt-16" style="text-align:center;">
+          Chưa có tài khoản? <a href="register.html" style="color:var(--primary);font-weight:600;">Đăng ký mới</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim();
+      const role = document.getElementById("login-role").value;
+      const errEl = document.getElementById("login-error");
+      if (!email || !email.includes("@")) {
+        errEl.textContent = "Vui lòng nhập email hợp lệ.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      errEl.classList.add("hidden");
+      const db = await window.CodeSkillAPI.initDb();
+      const matched = db.users.find((u) => u.role === role) || { id: "u-sv3", name: "Đinh Văn Đức", role };
+      window.CodeSkillAPI.setAuthUser({ id: matched.id, name: matched.name, role });
+      const target = {
+        visitor: "visitor-problem-overview.html",
+        student: "student-dashboard.html",
+        teacher: "teacher-dashboard.html",
+        admin: "admin-dashboard.html"
+      }[role];
+      window.location.href = target;
+    });
+  </script>
+</body>
+</html>

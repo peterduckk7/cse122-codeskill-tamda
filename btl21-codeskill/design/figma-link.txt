@@ -1,0 +1,10 @@
+# Liên kết Thiết kế Figma — CodeSkill (BTL-21 · Mốc 1)
+
+1. FigJam — Sơ đồ trang (Sitemap) & Luồng người dùng 4 vai trò:
+https://www.figma.com/board/17kuLHvhBhXbLDWAq4jDEB
+
+2. Figma Design — Khung Design System, Wireframe & Mockups:
+https://www.figma.com/design/TEOBel0M5mg0HNUOJOSzu6
+
+Ghi chú phân quyền khi nộp LMS:
+- Mở chế độ "Anyone with the link can view" trước khi dán link lên KTZSmartLMS ở Mốc 1.

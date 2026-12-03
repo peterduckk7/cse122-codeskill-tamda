@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeSkill · BTL-21 — Hệ thống hỗ trợ giảng dạy &amp; học tập Lập trình cơ bản</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+      <section class="card card-elevated mb-16">
+        <span class="badge badge-cyan">BTL-21 · Học phần CSE122 · Nhóm Tam Đa</span>
+        <h1 class="page-title">CodeSkill — Học Lập trình cơ bản trực quan từ gốc</h1>
+        <p class="page-subtitle">
+          Hệ thống hỗ trợ giảng viên dựng bài tập/test-case/chấm bài và giúp sinh viên làm quen lập trình qua 4 phương pháp trực quan: tô màu cú pháp, chạy test từng ca, giải thích từng dòng và tracing từng bước.
+        </p>
+        <div class="flex-gap mt-24">
+          <a href="student-code-editor.html" class="btn btn-primary">Mở Trình soạn thảo Code</a>
+          <a href="student-code-explain.html" class="btn btn-secondary">Xem Giải thích &amp; Tracing</a>
+          <a href="login.html" class="btn btn-secondary">Đăng nhập theo vai trò</a>
+        </div>
+      </section>
+
+      <section class="mt-24">
+        <h2 style="font-size:20px;margin-bottom:14px;">Cổng truy cập 4 vai trò (Bảng kiểm kê màn hình)</h2>
+        <div class="grid-4">
+          <article class="card">
+            <span class="badge badge-cyan">SV1 phụ trách</span>
+            <h3 style="margin:10px 0 6px;">1. Khách (Visitor)</h3>
+            <p class="page-subtitle">Xem tổng quan thư viện bài tập, đọc đề mẫu và gửi góp ý chủ đề.</p>
+            <div class="mt-16">
+              <a href="visitor-problem-overview.html" class="btn btn-secondary btn-sm">Vào giao diện Khách</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-green">SV1 + SV2 phụ trách</span>
+            <h3 style="margin:10px 0 6px;">2. Sinh viên</h3>
+            <p class="page-subtitle">Luyện viết code tô màu cú pháp, chạy test từng ca, tracing và trắc nghiệm.</p>
+            <div class="mt-16">
+              <a href="student-dashboard.html" class="btn btn-primary btn-sm">Vào giao diện Sinh viên</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-violet">SV3 phụ trách</span>
+            <h3 style="margin:10px 0 6px;">3. Giảng viên</h3>
+            <p class="page-subtitle">Tạo/lưu trữ bài tập, cấu hình bộ test, chấm bài và phân tích năng lực lớp.</p>
+            <div class="mt-16">
+              <a href="teacher-dashboard.html" class="btn btn-secondary btn-sm">Vào giao diện Giảng viên</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-amber">SV2 phụ trách</span>
+            <h3 style="margin:10px 0 6px;">4. Quản trị viên</h3>
+            <p class="page-subtitle">Quản lý tài khoản theo vai trò, kích hoạt/vô hiệu hóa và cấu hình chủ đề.</p>
+            <div class="mt-16">
+              <a href="admin-dashboard.html" class="btn btn-secondary btn-sm">Vào giao diện Admin</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="mt-24">
+        <h2 style="font-size:20px;margin-bottom:14px;">4 Cách truyền đạt kiến thức trực quan (Mục 11)</h2>
+        <div class="grid-2">
+          <article class="card">
+            <strong>Cách 1 — Trình soạn thảo tô màu cú pháp</strong>
+            <p class="page-subtitle mt-16">Tách bạch từ khóa, chuỗi, số, chú thích, đếm số dòng và tự đóng ngoặc tại <code>student-code-editor.html</code>.</p>
+          </article>
+          <article class="card">
+            <strong>Cách 2 — Chạy test từng ca đạt / không đạt</strong>
+            <p class="page-subtitle mt-16">So khớp đầu vào, đầu ra mong đợi và đầu ra thực tế trực quan tại <code>student-test-result.html</code>.</p>
+          </article>
+          <article class="card">
+            <strong>Cách 3 — Giải thích từng dòng code</strong>
+            <p class="page-subtitle mt-16">Chú thích tiếng Việt từng dòng đáp án mẫu kèm độ phức tạp thuật toán tại <code>student-code-explain.html</code>.</p>
+          </article>
+          <article class="card">
+            <strong>Cách 4 — Mô phỏng luồng chạy (Tracing)</strong>
+            <p class="page-subtitle mt-16">Chạy từng bước để quan sát giá trị biến thay đổi qua mỗi vòng lặp tại <code>student-code-explain.html</code>.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

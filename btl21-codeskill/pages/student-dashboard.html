@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng điều khiển Sinh viên · CodeSkill</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <span class="badge badge-green">Vai trò Sinh viên · R</span>
+          <h1 class="page-title">Bảng điều khiển tiến độ học tập</h1>
+          <p class="page-subtitle">Theo dõi điểm XP, chuỗi học liên tiếp và lịch sử bài nộp gần đây của bạn.</p>
+        </div>
+        <a href="student-problem-list.html" class="btn btn-primary">Làm bài tập mới</a>
+      </div>
+
+      <section id="student-dashboard-stats" class="grid-4 mb-16">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </section>
+
+      <section class="card">
+        <div class="flex-between mb-16">
+          <h2 style="margin:0;font-size:18px;">Lịch sử bài đã nộp</h2>
+          <a href="student-code-editor.html" class="btn btn-secondary btn-sm">Mở Editor</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bài tập</th>
+                <th>Điểm test</th>
+                <th>Trạng thái</th>
+                <th>Chi tiết</th>
+              </tr>
+            </thead>
+            <tbody id="student-recent-submissions"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/dashboard.js"></script>
+</body>
+</html>

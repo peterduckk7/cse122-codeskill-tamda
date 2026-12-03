@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đề bài mẫu (Khách) · CodeSkill</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <span class="badge badge-cyan">Vai trò Khách · R</span>
+          <h1 class="page-title">Thư viện đề bài mẫu</h1>
+          <p class="page-subtitle">Xem đề bài, độ khó và mở thử trong trình soạn thảo code.</p>
+        </div>
+        <a href="student-code-editor.html" class="btn btn-primary">Thử viết code ngay</a>
+      </div>
+
+      <section id="visitor-statements-list" class="grid-2"></section>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const db = await window.CodeSkillAPI.initDb();
+      const wrap = document.getElementById("visitor-statements-list");
+      const probs = db.problems.filter((p) => p.status !== "archived");
+      wrap.innerHTML = probs
+        .map(
+          (p) => `
+          <article class="card">
+            <div class="flex-between">
+              <span class="badge badge-cyan">${window.CodeSkillUI.escapeHtml(p.difficulty)}</span>
+              <span class="mono" style="font-size:12px;color:var(--success);">+${p.xp} XP</span>
+            </div>
+            <h2 style="margin:10px 0 8px;font-size:18px;">${window.CodeSkillUI.escapeHtml(p.title)}</h2>
+            <p class="page-subtitle">${window.CodeSkillUI.escapeHtml(p.statement)}</p>
+            <div class="mt-16 flex-gap">
+              <a href="student-code-editor.html?problemId=${p.id}" class="btn btn-primary btn-sm">Giải bài này</a>
+              <a href="student-code-explain.html" class="btn btn-secondary btn-sm">Xem giải thích</a>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    });
+  </script>
+</body>
+</html>

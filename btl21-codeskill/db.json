@@ -1,0 +1,203 @@
+{
+  "users": [
+    { "id": "u-sv1", "name": "Vũ Thế Đan", "studentCode": "2551260998", "email": "danvt@e.tlu.edu.vn", "role": "student", "status": "active", "xp": 240, "streak": 7, "createdAt": "2026-11-01T08:00:00Z", "updatedAt": "2026-12-03T09:00:00Z" },
+    { "id": "u-sv2", "name": "Trần Văn Cường", "studentCode": "2551260995", "email": "cuongtv@e.tlu.edu.vn", "role": "student", "status": "active", "xp": 185, "streak": 5, "createdAt": "2026-11-01T08:00:00Z", "updatedAt": "2026-12-03T09:00:00Z" },
+    { "id": "u-sv3", "name": "Đinh Văn Đức", "studentCode": "2551261005", "email": "2551261005@e.tlu.edu.vn", "role": "student", "status": "active", "xp": 210, "streak": 6, "createdAt": "2026-11-01T08:00:00Z", "updatedAt": "2026-12-03T09:00:00Z" },
+    { "id": "u-gv1", "name": "TS. Nguyễn Quang Minh", "studentCode": "GV-CSE122", "email": "minhnq@tlu.edu.vn", "role": "teacher", "status": "active", "xp": 0, "streak": 0, "createdAt": "2026-10-15T08:00:00Z", "updatedAt": "2026-12-01T08:00:00Z" },
+    { "id": "u-ad1", "name": "Quản trị viên Hệ thống", "studentCode": "ADMIN-01", "email": "admin@codeskill.vn", "role": "admin", "status": "active", "xp": 0, "streak": 0, "createdAt": "2026-10-01T08:00:00Z", "updatedAt": "2026-12-01T08:00:00Z" },
+    { "id": "u-sv4", "name": "Lê Thị Thu Hà", "studentCode": "2551261018", "email": "halt@e.tlu.edu.vn", "role": "student", "status": "disabled", "xp": 40, "streak": 0, "createdAt": "2026-11-05T08:00:00Z", "updatedAt": "2026-11-28T08:00:00Z" }
+  ],
+  "languages": [
+    { "id": "lang-js", "name": "JavaScript", "version": "ES2023", "status": "active", "createdAt": "2026-10-01T08:00:00Z", "updatedAt": "2026-12-01T08:00:00Z" },
+    { "id": "lang-py", "name": "Python", "version": "3.12", "status": "active", "createdAt": "2026-10-01T08:00:00Z", "updatedAt": "2026-12-01T08:00:00Z" },
+    { "id": "lang-cpp", "name": "C++", "version": "C++17", "status": "active", "createdAt": "2026-10-01T08:00:00Z", "updatedAt": "2026-12-01T08:00:00Z" },
+    { "id": "lang-java", "name": "Java", "version": "JDK 21", "status": "active", "createdAt": "2026-10-01T08:00:00Z", "updatedAt": "2026-12-01T08:00:00Z" },
+    { "id": "lang-c", "name": "C", "version": "C11", "status": "archived", "createdAt": "2026-10-01T08:00:00Z", "updatedAt": "2026-11-20T08:00:00Z" }
+  ],
+  "topics": [
+    { "id": "top-vars", "name": "Biến & Kiểu dữ liệu", "slug": "bien-kieu-du-lieu", "status": "active", "createdAt": "2026-10-10T08:00:00Z", "updatedAt": "2026-12-01T08:00:00Z" },
+    { "id": "top-cond", "name": "Rẽ nhánh điều kiện", "slug": "re-nhanh", "status": "active", "createdAt": "2026-10-10T08:00:00Z", "updatedAt": "2026-12-01T08:00:00Z" },
+    { "id": "top-loop", "name": "Vòng lặp", "slug": "vong-lap", "status": "active", "createdAt": "2026-10-10T08:00:00Z", "updatedAt": "2026-12-01T08:00:00Z" },
+    { "id": "top-func", "name": "Hàm & Đệ quy", "slug": "ham", "status": "active", "createdAt": "2026-10-10T08:00:00Z", "updatedAt": "2026-12-01T08:00:00Z" },
+    { "id": "top-array", "name": "Mảng & Chuỗi", "slug": "mang-chuoi", "status": "active", "createdAt": "2026-10-10T08:00:00Z", "updatedAt": "2026-12-01T08:00:00Z" },
+    { "id": "top-algo", "name": "Tìm kiếm & Sắp xếp", "slug": "thuat-toan", "status": "active", "createdAt": "2026-10-10T08:00:00Z", "updatedAt": "2026-12-01T08:00:00Z" }
+  ],
+  "problems": [
+    {
+      "id": "prob-01",
+      "title": "Tính tổng dãy số từ 1 đến N",
+      "topicId": "top-loop",
+      "languageId": "lang-js",
+      "difficulty": "Dễ",
+      "status": "active",
+      "xp": 10,
+      "statement": "Viết hàm solve(n) nhận vào số nguyên dương n và trả về tổng các số nguyên từ 1 đến n.",
+      "starterCode": "function solve(n) {\n  let tong = 0;\n  for (let i = 1; i <= n; i++) {\n    tong += i;\n  }\n  return tong;\n}",
+      "solutionLines": [
+        { "line": 1, "code": "function solve(n) {", "explain": "Khai báo hàm solve nhận tham số đầu vào n." },
+        { "line": 2, "code": "  let tong = 0;", "explain": "Khởi tạo biến tích lũy tong bằng 0 trước khi lặp." },
+        { "line": 3, "code": "  for (let i = 1; i <= n; i++) {", "explain": "Duyệt biến đếm i từ 1 đến hết n (điều kiện dừng i <= n)." },
+        { "line": 4, "code": "    tong += i;", "explain": "Cộng dồn giá trị i hiện tại vào tong ở mỗi vòng." },
+        { "line": 5, "code": "  }", "explain": "Kết thúc một lượt lặp, tăng i thêm 1." },
+        { "line": 6, "code": "  return tong;", "explain": "Trả về tổng cuối cùng sau khi thoát vòng lặp." },
+        { "line": 7, "code": "}", "explain": "Đóng thân hàm solve. Độ phức tạp thời gian: O(n)." }
+      ],
+      "traceSteps": [
+        { "step": 1, "line": 2, "vars": { "n": 3, "tong": 0, "i": "-" }, "note": "Khởi tạo biến tổng = 0" },
+        { "step": 2, "line": 3, "vars": { "n": 3, "tong": 0, "i": 1 }, "note": "Bắt đầu vòng 1: i = 1 <= 3 (Đúng)" },
+        { "step": 3, "line": 4, "vars": { "n": 3, "tong": 1, "i": 1 }, "note": "tong = 0 + 1 = 1" },
+        { "step": 4, "line": 4, "vars": { "n": 3, "tong": 3, "i": 2 }, "note": "Vòng 2 (i=2): tong = 1 + 2 = 3" },
+        { "step": 5, "line": 4, "vars": { "n": 3, "tong": 6, "i": 3 }, "note": "Vòng 3 (i=3): tong = 3 + 3 = 6" },
+        { "step": 6, "line": 6, "vars": { "n": 3, "tong": 6, "i": 4 }, "note": "i = 4 > 3 nên dừng lặp, trả về 6" }
+      ],
+      "createdAt": "2026-11-02T09:00:00Z",
+      "updatedAt": "2026-12-01T09:00:00Z"
+    },
+    {
+      "id": "prob-02",
+      "title": "Kiểm tra số chẵn hay lẻ",
+      "topicId": "top-cond",
+      "languageId": "lang-js",
+      "difficulty": "Dễ",
+      "status": "active",
+      "xp": 10,
+      "statement": "Viết hàm solve(n) trả về chuỗi 'Chan' nếu n chia hết cho 2, ngược lại trả về 'Le'.",
+      "starterCode": "function solve(n) {\n  if (n % 2 === 0) {\n    return \"Chan\";\n  }\n  return \"Le\";\n}",
+      "solutionLines": [
+        { "line": 1, "code": "function solve(n) {", "explain": "Nhận số nguyên n cần kiểm tra." },
+        { "line": 2, "code": "  if (n % 2 === 0) {", "explain": "Dùng phép chia lấy dư % 2 để kiểm tra tính chẵn." },
+        { "line": 3, "code": "    return \"Chan\";", "explain": "Nếu dư bằng 0 thì trả về ngay chuỗi Chan." },
+        { "line": 4, "code": "  }", "explain": "Đóng nhánh if." },
+        { "line": 5, "code": "  return \"Le\";", "explain": "Các trường hợp còn lại mặc định là số lẻ." },
+        { "line": 6, "code": "}", "explain": "Độ phức tạp thời gian: O(1)." }
+      ],
+      "traceSteps": [
+        { "step": 1, "line": 1, "vars": { "n": 8 }, "note": "Truyền đối số n = 8" },
+        { "step": 2, "line": 2, "vars": { "n": 8, "n % 2": 0 }, "note": "8 % 2 === 0 là Đúng" },
+        { "step": 3, "line": 3, "vars": { "n": 8, "return": "Chan" }, "note": "Trả về \"Chan\" ngay lập tức" }
+      ],
+      "createdAt": "2026-11-03T09:00:00Z",
+      "updatedAt": "2026-12-01T09:00:00Z"
+    },
+    {
+      "id": "prob-03",
+      "title": "Tìm giá trị lớn nhất trong mảng",
+      "topicId": "top-array",
+      "languageId": "lang-js",
+      "difficulty": "Trung bình",
+      "status": "active",
+      "xp": 15,
+      "statement": "Viết hàm solve(arr) nhận vào mảng số nguyên không rỗng và trả về phần tử lớn nhất.",
+      "starterCode": "function solve(arr) {\n  let maxVal = arr[0];\n  for (let i = 1; i < arr.length; i++) {\n    if (arr[i] > maxVal) {\n      maxVal = arr[i];\n    }\n  }\n  return maxVal;\n}",
+      "solutionLines": [
+        { "line": 1, "code": "function solve(arr) {", "explain": "Nhận vào mảng số nguyên arr." },
+        { "line": 2, "code": "  let maxVal = arr[0];", "explain": "Giả sử phần tử đầu tiên là lớn nhất (an toàn cả với số âm)." },
+        { "line": 3, "code": "  for (let i = 1; i < arr.length; i++) {", "explain": "Duyệt từ phần tử thứ hai đến cuối mảng." },
+        { "line": 4, "code": "    if (arr[i] > maxVal) {", "explain": "Nếu gặp phần tử lớn hơn kỷ lục hiện tại." },
+        { "line": 5, "code": "      maxVal = arr[i];", "explain": "Cập nhật kỷ lục mới maxVal." },
+        { "line": 6, "code": "    }", "explain": "Kết thúc kiểm tra." },
+        { "line": 7, "code": "  }", "explain": "Kết thúc vòng lặp." },
+        { "line": 8, "code": "  return maxVal;", "explain": "Trả về giá trị lớn nhất. Độ phức tạp O(n)." }
+      ],
+      "traceSteps": [
+        { "step": 1, "line": 2, "vars": { "arr": "[3, 9, 5]", "maxVal": 3, "i": "-" }, "note": "Khởi tạo maxVal = arr[0] = 3" },
+        { "step": 2, "line": 4, "vars": { "maxVal": 3, "i": 1, "arr[i]": 9 }, "note": "9 > 3 là Đúng -> cập nhật maxVal = 9" },
+        { "step": 3, "line": 4, "vars": { "maxVal": 9, "i": 2, "arr[i]": 5 }, "note": "5 > 9 là Sai -> giữ maxVal = 9" },
+        { "step": 4, "line": 8, "vars": { "maxVal": 9, "return": 9 }, "note": "Thoát vòng lặp, trả về 9" }
+      ],
+      "createdAt": "2026-11-04T09:00:00Z",
+      "updatedAt": "2026-12-01T09:00:00Z"
+    },
+    {
+      "id": "prob-04",
+      "title": "Đếm số lần xuất hiện của số dương",
+      "topicId": "top-array",
+      "languageId": "lang-js",
+      "difficulty": "Dễ",
+      "status": "active",
+      "xp": 10,
+      "statement": "Viết hàm solve(arr) đếm xem trong mảng có bao nhiêu số lớn hơn 0.",
+      "starterCode": "function solve(arr) {\n  let dem = 0;\n  for (const x of arr) {\n    if (x > 0) dem++;\n  }\n  return dem;\n}",
+      "solutionLines": [
+        { "line": 1, "code": "function solve(arr) {", "explain": "Nhận vào mảng số arr." },
+        { "line": 2, "code": "  let dem = 0;", "explain": "Đặt bộ đếm ban đầu là 0." },
+        { "line": 3, "code": "  for (const x of arr) {", "explain": "Duyệt từng giá trị x trong mảng." },
+        { "line": 4, "code": "    if (x > 0) dem++;", "explain": "Chỉ tăng bộ đếm khi x thực sự lớn hơn 0." },
+        { "line": 5, "code": "  }", "explain": "Kết thúc duyệt mảng." },
+        { "line": 6, "code": "  return dem;", "explain": "Trả về tổng số phần tử dương." }
+      ],
+      "traceSteps": [
+        { "step": 1, "line": 2, "vars": { "dem": 0, "x": "-" }, "note": "Khởi tạo dem = 0" },
+        { "step": 2, "line": 4, "vars": { "dem": 0, "x": -2 }, "note": "-2 > 0 Sai -> dem vẫn là 0" },
+        { "step": 3, "line": 4, "vars": { "dem": 1, "x": 5 }, "note": "5 > 0 Đúng -> dem tăng lên 1" }
+      ],
+      "createdAt": "2026-11-05T09:00:00Z",
+      "updatedAt": "2026-12-01T09:00:00Z"
+    },
+    {
+      "id": "prob-05",
+      "title": "Tính giai thừa N!",
+      "topicId": "top-func",
+      "languageId": "lang-js",
+      "difficulty": "Trung bình",
+      "status": "active",
+      "xp": 15,
+      "statement": "Viết hàm solve(n) tính giai thừa n! với n >= 0 (quy ước 0! = 1).",
+      "starterCode": "function solve(n) {\n  if (n <= 1) return 1;\n  let kq = 1;\n  for (let i = 2; i <= n; i++) {\n    kq *= i;\n  }\n  return kq;\n}",
+      "solutionLines": [
+        { "line": 1, "code": "function solve(n) {", "explain": "Nhận số nguyên không âm n." },
+        { "line": 2, "code": "  if (n <= 1) return 1;", "explain": "Trường hợp cơ sở: 0! = 1 và 1! = 1." },
+        { "line": 3, "code": "  let kq = 1;", "explain": "Khởi tạo tích kq = 1." },
+        { "line": 4, "code": "  for (let i = 2; i <= n; i++) {", "explain": "Nhân dần từ 2 tới n." },
+        { "line": 5, "code": "    kq *= i;", "explain": "Cập nhật tích." },
+        { "line": 6, "code": "  }", "explain": "Đóng vòng lặp." },
+        { "line": 7, "code": "  return kq;", "explain": "Trả về n!." }
+      ],
+      "traceSteps": [
+        { "step": 1, "line": 3, "vars": { "n": 4, "kq": 1, "i": "-" }, "note": "n > 1 nên khởi tạo kq = 1" },
+        { "step": 2, "line": 5, "vars": { "n": 4, "kq": 2, "i": 2 }, "note": "kq = 1 * 2 = 2" },
+        { "step": 3, "line": 5, "vars": { "n": 4, "kq": 6, "i": 3 }, "note": "kq = 2 * 3 = 6" },
+        { "step": 4, "line": 5, "vars": { "n": 4, "kq": 24, "i": 4 }, "note": "kq = 6 * 4 = 24 -> Trả về 24" }
+      ],
+      "createdAt": "2026-11-06T09:00:00Z",
+      "updatedAt": "2026-12-01T09:00:00Z"
+    }
+  ],
+  "testCases": [
+    { "id": "tc-01", "problemId": "prob-01", "input": "5", "expectedOutput": "15", "isPublic": true, "createdAt": "2026-11-02T09:00:00Z", "updatedAt": "2026-12-01T09:00:00Z" },
+    { "id": "tc-02", "problemId": "prob-01", "input": "10", "expectedOutput": "55", "isPublic": true, "createdAt": "2026-11-02T09:00:00Z", "updatedAt": "2026-12-01T09:00:00Z" },
+    { "id": "tc-03", "problemId": "prob-01", "input": "1", "expectedOutput": "1", "isPublic": false, "createdAt": "2026-11-02T09:00:00Z", "updatedAt": "2026-12-01T09:00:00Z" },
+    { "id": "tc-04", "problemId": "prob-02", "input": "8", "expectedOutput": "Chan", "isPublic": true, "createdAt": "2026-11-03T09:00:00Z", "updatedAt": "2026-12-01T09:00:00Z" },
+    { "id": "tc-05", "problemId": "prob-02", "input": "7", "expectedOutput": "Le", "isPublic": true, "createdAt": "2026-11-03T09:00:00Z", "updatedAt": "2026-12-01T09:00:00Z" },
+    { "id": "tc-06", "problemId": "prob-03", "input": "[3, 9, 5]", "expectedOutput": "9", "isPublic": true, "createdAt": "2026-11-04T09:00:00Z", "updatedAt": "2026-12-01T09:00:00Z" },
+    { "id": "tc-07", "problemId": "prob-03", "input": "[-10, -3, -7]", "expectedOutput": "-3", "isPublic": false, "createdAt": "2026-11-04T09:00:00Z", "updatedAt": "2026-12-01T09:00:00Z" },
+    { "id": "tc-08", "problemId": "prob-04", "input": "[-2, 0, 5, 8]", "expectedOutput": "2", "isPublic": true, "createdAt": "2026-11-05T09:00:00Z", "updatedAt": "2026-12-01T09:00:00Z" },
+    { "id": "tc-09", "problemId": "prob-05", "input": "5", "expectedOutput": "120", "isPublic": true, "createdAt": "2026-11-06T09:00:00Z", "updatedAt": "2026-12-01T09:00:00Z" },
+    { "id": "tc-10", "problemId": "prob-05", "input": "0", "expectedOutput": "1", "isPublic": false, "createdAt": "2026-11-06T09:00:00Z", "updatedAt": "2026-12-01T09:00:00Z" }
+  ],
+  "submissions": [
+    { "id": "sub-01", "userId": "u-sv1", "problemId": "prob-01", "languageId": "lang-js", "code": "function solve(n) {\n  let tong = 0;\n  for (let i = 1; i <= n; i++) tong += i;\n  return tong;\n}", "status": "approved", "score": 100, "teacherNote": "Code sạch, rõ ràng.", "createdAt": "2026-12-01T14:20:00Z", "updatedAt": "2026-12-01T15:00:00Z" },
+    { "id": "sub-02", "userId": "u-sv2", "problemId": "prob-02", "languageId": "lang-js", "code": "function solve(n) {\n  return n % 2 === 0 ? \"Chan\" : \"Le\";\n}", "status": "pending", "score": 100, "teacherNote": "", "createdAt": "2026-12-02T09:10:00Z", "updatedAt": "2026-12-02T09:10:00Z" },
+    { "id": "sub-03", "userId": "u-sv3", "problemId": "prob-03", "languageId": "lang-js", "code": "function solve(arr) {\n  let maxVal = 0;\n  for (const x of arr) if (x > maxVal) maxVal = x;\n  return maxVal;\n}", "status": "rejected", "score": 50, "teacherNote": "Sai với mảng toàn số âm vì gán maxVal = 0.", "createdAt": "2026-12-02T10:30:00Z", "updatedAt": "2026-12-02T11:00:00Z" },
+    { "id": "sub-04", "userId": "u-sv1", "problemId": "prob-04", "languageId": "lang-js", "code": "function solve(arr) {\n  return arr.filter((x) => x > 0).length;\n}", "status": "approved", "score": 100, "teacherNote": "Dùng filter ngắn gọn.", "createdAt": "2026-12-02T16:00:00Z", "updatedAt": "2026-12-02T17:00:00Z" },
+    { "id": "sub-05", "userId": "u-sv2", "problemId": "prob-05", "languageId": "lang-js", "code": "function solve(n) {\n  if (n <= 1) return 1;\n  let kq = 1;\n  for (let i = 2; i <= n; i++) kq *= i;\n  return kq;\n}", "status": "pending", "score": 100, "teacherNote": "", "createdAt": "2026-12-03T08:45:00Z", "updatedAt": "2026-12-03T08:45:00Z" }
+  ],
+  "submissionResults": [
+    { "id": "sr-01", "submissionId": "sub-01", "testCaseId": "tc-01", "passed": true, "actualOutput": "15", "runtimeMs": 2, "createdAt": "2026-12-01T14:20:00Z", "updatedAt": "2026-12-01T14:20:00Z" },
+    { "id": "sr-02", "submissionId": "sub-01", "testCaseId": "tc-02", "passed": true, "actualOutput": "55", "runtimeMs": 2, "createdAt": "2026-12-01T14:20:00Z", "updatedAt": "2026-12-01T14:20:00Z" },
+    { "id": "sr-03", "submissionId": "sub-03", "testCaseId": "tc-06", "passed": true, "actualOutput": "9", "runtimeMs": 1, "createdAt": "2026-12-02T10:30:00Z", "updatedAt": "2026-12-02T10:30:00Z" },
+    { "id": "sr-04", "submissionId": "sub-03", "testCaseId": "tc-07", "passed": false, "actualOutput": "0", "runtimeMs": 1, "createdAt": "2026-12-02T10:30:00Z", "updatedAt": "2026-12-02T10:30:00Z" },
+    { "id": "sr-05", "submissionId": "sub-04", "testCaseId": "tc-08", "passed": true, "actualOutput": "2", "runtimeMs": 1, "createdAt": "2026-12-02T16:00:00Z", "updatedAt": "2026-12-02T16:00:00Z" }
+  ],
+  "quizQuestions": [
+    { "id": "qz-01", "topicId": "top-loop", "question": "Độ phức tạp thời gian của vòng lặp for (let i = 1; i <= n; i++) là gì?", "options": ["O(1)", "O(n)", "O(n^2)", "O(log n)"], "correctIndex": 1, "explanation": "Vòng lặp chạy đúng n lần tỷ lệ tuyến tính theo đầu vào n nên có độ phức tạp O(n).", "createdAt": "2026-11-10T08:00:00Z", "updatedAt": "2026-12-01T08:00:00Z" },
+    { "id": "qz-02", "topicId": "top-array", "question": "Vì sao không nên gán maxVal = 0 khi tìm số lớn nhất trong mảng?", "options": ["Vì tốn bộ nhớ", "Vì mảng có thể chứa toàn số âm", "Vì 0 không phải số nguyên", "Vì vòng lặp bị vô hạn"], "correctIndex": 1, "explanation": "Nếu mảng là [-10, -3, -7], gán maxVal = 0 sẽ trả về kết quả sai là 0 thay vì -3.", "createdAt": "2026-11-10T08:00:00Z", "updatedAt": "2026-12-01T08:00:00Z" },
+    { "id": "qz-03", "topicId": "top-cond", "question": "Phép toán nào kiểm tra số n là số chẵn?", "options": ["n / 2 === 0", "n % 2 === 0", "n * 2 === 0", "n + 2 === 0"], "correctIndex": 1, "explanation": "Toán tử % trả về phần dư; số chẵn chia 2 luôn dư 0.", "createdAt": "2026-11-10T08:00:00Z", "updatedAt": "2026-12-01T08:00:00Z" },
+    { "id": "qz-04", "topicId": "top-func", "question": "Giá trị quy ước của 0! (giai thừa của 0) là bao nhiêu?", "options": ["0", "1", "Không xác định", "-1"], "correctIndex": 1, "explanation": "Theo toán học, 0! = 1 là trường hợp cơ sở chuẩn cho hàm tính giai thừa.", "createdAt": "2026-11-10T08:00:00Z", "updatedAt": "2026-12-01T08:00:00Z" },
+    { "id": "qz-05", "topicId": "top-algo", "question": "Điều kiện bắt buộc để dùng Tìm kiếm nhị phân trên mảng là gì?", "options": ["Mảng toàn số dương", "Mảng đã được sắp xếp theo thứ tự", "Mảng có độ dài chẵn", "Mảng không có số 0"], "correctIndex": 1, "explanation": "Chỉ khi mảng đã sắp xếp, ta mới loại bỏ được một nửa không gian tìm kiếm ở mỗi bước.", "createdAt": "2026-11-10T08:00:00Z", "updatedAt": "2026-12-01T08:00:00Z" }
+  ],
+  "topicFeedbacks": [
+    { "id": "fb-01", "sender": "Sinh viên K67", "topicName": "Con trỏ & Bộ nhớ trong C", "note": "Mong bổ sung ví dụ minh họa địa chỉ ô nhớ.", "createdAt": "2026-12-01T10:00:00Z", "updatedAt": "2026-12-01T10:00:00Z" },
+    { "id": "fb-02", "sender": "Ẩn danh", "topicName": "Đệ quy quay lui cơ bản", "note": "Cần thêm chế độ chạy từng bước cho hàm đệ quy.", "createdAt": "2026-12-02T15:00:00Z", "updatedAt": "2026-12-02T15:00:00Z" }
+  ]
+}

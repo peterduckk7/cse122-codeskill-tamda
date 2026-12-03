@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trắc nghiệm thuật toán (Sinh viên) · CodeSkill</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page-main">
+    <div class="container" style="max-width:860px;">
+      <div class="page-header">
+        <div>
+          <span class="badge badge-green">Vai trò Sinh viên · C/R</span>
+          <h1 class="page-title">Trắc nghiệm lý thuyết lập trình</h1>
+          <p class="page-subtitle">Kiểm tra nhanh kiến thức vòng lặp, mảng, rẽ nhánh và độ phức tạp thuật toán.</p>
+        </div>
+        <span id="quiz-score-badge" class="badge badge-violet">Chưa nộp bài</span>
+      </div>
+
+      <section id="quiz-list-container"></section>
+
+      <div class="flex-between mt-16">
+        <a href="student-dashboard.html" class="btn btn-secondary">Về Dashboard</a>
+        <button type="button" id="btn-submit-quiz" class="btn btn-primary">Kiểm tra đáp án</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/quiz.js"></script>
+</body>
+</html>
